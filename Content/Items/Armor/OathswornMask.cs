@@ -7,13 +7,14 @@ using Brigade.Core.ModPlayers;
 
 namespace Brigade.Content.Items.Armor {
 
-    [AutoloadEquip(EquipType.Head)]
+    //[AutoloadEquip(EquipType.Head)]
     internal class OathswornMask : ModItem {
         public static readonly int CriticalStrikeChanceIncrease = 8;
         public static readonly int CriticalStrikeDamageIncrease = 10;
         public static readonly int RangedDamageIncrease = 6;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(RangedDamageIncrease);
+        public override string Texture => $"Terraria/Images/Item_{ItemID.CopperHelmet}";
 
         public static LocalizedText SetBonusText { get; private set; }
 
@@ -29,6 +30,7 @@ namespace Brigade.Content.Items.Armor {
             Item.value = Item.sellPrice(gold: 5);
 
             Item.defense = 4;
+            Item.headSlot = ArmorIDs.Head.CopperHelmet;
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs) {

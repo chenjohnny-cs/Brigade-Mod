@@ -47,6 +47,40 @@ Items: {
 		DisplayName: Royal Bow
 		Tooltip: ""
 	}
+
+	OathswornCowl: {
+		SetBonus: "Summon a larger knight behind you that does not consume any minion slots. (WIP)"
+		DisplayName: Oathsworn Cowl
+		Tooltip: "Increases minion slots by 1 and summon damage by 6%."
+	}
+
+	OathswornHelmet: {
+		SetBonus: "Decreases item use-speed by 10%."
+		DisplayName: Oathsworn Helmet
+		Tooltip: "Increases melee damage by 6%."
+	}
+
+	OathswornHood: {
+		SetBonus: "Increases maximum mana by 80."
+		DisplayName: Oathsworn Hood
+		Tooltip: "Increases magic damage by 8%."
+	}
+
+	OathswornMask: {
+		SetBonus: "Increase critical strike chance by 8% and critical strike damage by 10%."
+		DisplayName: Oathsworn Mask
+		Tooltip: "Increase ranged damage by 6%."
+	}
+
+	OathswornBreastplate: {
+		DisplayName: Oathsworn Breastplate
+		Tooltip: ""
+	}
+
+	OathswornGrieves: {
+		DisplayName: Oathsworn Grieves
+		Tooltip: ""
+	}
 }
 
 Projectiles: {

@@ -110,7 +110,6 @@ namespace Brigade.Content.Items.Weapons.Magic {
                 const int ticks = 5;
                 if (AnimationTime > 0 && AnimationTime % ticks == 0) {
                     SpawnProjectile();
-                    Projectile.velocity = Projectile.velocity.RotatedByRandom(0.5f);
                 }
             } else {
                 UpdateHeldProjectile(false, false);
@@ -137,7 +136,6 @@ namespace Brigade.Content.Items.Weapons.Magic {
 
             int projectileType = Timer >= 500 ? ProjectileID.AmberBolt : ProjectileID.RubyBolt;
             int dmg = Math.Clamp((int) (Projectile.damage * (Timer / 50)), Projectile.damage, 10);
-            Main.NewText(dmg);
 
            if (Main.myPlayer == Projectile.owner) {
                 Projectile.NewProjectile(Projectile.GetSource_FromAI(), spawnPos, vel, projectileType, dmg, Projectile.knockBack, Projectile.owner);

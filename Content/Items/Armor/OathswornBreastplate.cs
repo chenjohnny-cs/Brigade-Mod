@@ -6,8 +6,10 @@ using Terraria.ModLoader;
 
 namespace Brigade.Content.Items.Armor {
 
-    [AutoloadEquip(EquipType.Body)]
+    //[AutoloadEquip(EquipType.Body)]
     internal class OathswornBreastplate : ModItem {
+
+        public override string Texture => $"Terraria/Images/Item_{ItemID.CopperChainmail}";
         public override void SetDefaults() {
             Item.width = 18;
             Item.height = 18;
@@ -16,6 +18,7 @@ namespace Brigade.Content.Items.Armor {
             Item.value = Item.sellPrice(gold: 5);
 
             Item.defense = 7;
+            Item.bodySlot = ArmorIDs.Body.CopperChainmail;
         }
     }
 }

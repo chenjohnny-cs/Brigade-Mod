@@ -20,6 +20,7 @@ namespace Brigade.Content.Items.Weapons.Melee {
 
             Item.useAnimation = 35;
             Item.useTime = 35;
+            Item.autoReuse = true;
 
             Item.scale = 1f;
         }
