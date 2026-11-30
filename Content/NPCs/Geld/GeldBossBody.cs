@@ -1,7 +1,9 @@
 ﻿using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent.Bestiary;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.Localization;
 using Terraria.ID;
 using Terraria.GameContent.ItemDropRules;
@@ -37,6 +39,17 @@ namespace Brigade.Content.NPCs.Geld {
         public Vector2 LastFirstStageDestination { get; set; } = Vector2.Zero;
 
         public int FirstStageTimerMax = 90;
+
+        // Placeholder hover tuning. Change these to adjust how the boss floats around the player.
+        public const float HoverDistanceFromPlayerInPixels = 250f;
+        public const float HoverOrbitSpeedInRadiansPerTick = 0.02f;
+        public const float HoverMaximumSpeedInPixelsPerTick = 12f;
+        public const float HoverVelocitySmoothingFactor = 0.1f;
+
+        // Placeholder visuals. While true, the boss is drawn as a plain white box instead of its sprite.
+        public static bool DrawAsPlaceholderWhiteBox = true;
+
+        public ref float HoverOrbitAngleInRadians => ref NPC.localAI[0];
 
         // Reference propertly, allows us to write NPC.localAI[1] as FirstStageTimer, which makes code easier to read.
         public ref float FirstStageTimer => ref NPC.localAI[1];
@@ -269,10 +282,67 @@ namespace Brigade.Content.NPCs.Geld {
         }
 
         public override void AI() {
-            
+            Player targetPlayer = GetTargetPlayerOrNull();
+
+            if (targetPlayer == null) {
+                FlyAwayAndDespawn();
+                return;
+            }
+
+            HoverAroundPlayer(targetPlayer);
+        }
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
+            if (!DrawAsPlaceholderWhiteBox) {
+                return true;
+            }
+
+            Rectangle placeholderBoxOnScreen = new Rectangle(
+                (int)(NPC.position.X - screenPos.X),
+                (int)(NPC.position.Y - screenPos.Y),
+                NPC.width,
+                NPC.height);
+
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, placeholderBoxOnScreen, Color.White);
+
+            // Returning false skips drawing the normal boss sprite.
+            return false;
         }
 
         // Various helper functions if needed for AI()
+
+        private Player GetTargetPlayerOrNull() {
+            if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active) {
+                NPC.TargetClosest();
+            }
+
+            Player targetPlayer = Main.player[NPC.target];
+
+            if (targetPlayer.dead || !targetPlayer.active) {
+                return null;
+            }
+
+            return targetPlayer;
+        }
+
+        private void FlyAwayAndDespawn() {
+            NPC.velocity.Y -= 0.1f;
+            NPC.EncourageDespawn(10);
+        }
+
+        private void HoverAroundPlayer(Player targetPlayer) {
+            // Slowly circle the player so the boss floats around them instead of sitting still.
+            HoverOrbitAngleInRadians += HoverOrbitSpeedInRadiansPerTick;
+
+            Vector2 hoverPositionNearPlayer = targetPlayer.Center + HoverOrbitAngleInRadians.ToRotationVector2() * HoverDistanceFromPlayerInPixels;
+            Vector2 offsetToHoverPosition = hoverPositionNearPlayer - NPC.Center;
+
+            // Move faster when far from the hover position and ease in when close, capped at the maximum speed.
+            float speedTowardHoverPosition = MathHelper.Min(HoverMaximumSpeedInPixelsPerTick, offsetToHoverPosition.Length() / 10f);
+            Vector2 desiredVelocity = offsetToHoverPosition.SafeNormalize(Vector2.Zero) * speedTowardHoverPosition;
+
+            NPC.velocity = Vector2.Lerp(NPC.velocity, desiredVelocity, HoverVelocitySmoothingFactor);
+        }
 
     }
 }
