@@ -1,4 +1,4 @@
-﻿        using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -135,10 +135,14 @@ namespace Brigade.Content.Items.Weapons.Magic {
             SoundEngine.PlaySound(SoundID.Item43 with { PitchVariance = 0.4f, Volume = 0.75f, Pitch = -0.3f }, Projectile.Center);
 
             int projectileType = Timer >= 500 ? ProjectileID.AmberBolt : ProjectileID.RubyBolt;
-            int dmg = Math.Clamp((int) (Projectile.damage * (Timer / 50)), Projectile.damage, 10);
+            int dmg = Math.Clamp( (int)(1f * (Timer / 50f)), 1, 10);
 
-           if (Main.myPlayer == Projectile.owner) {
-                Projectile.NewProjectile(Projectile.GetSource_FromAI(), spawnPos, vel, projectileType, dmg, Projectile.knockBack, Projectile.owner);
+            if (Main.myPlayer == Projectile.owner) {
+                int index = Projectile.NewProjectile(Projectile.GetSource_FromAI(), spawnPos, vel, projectileType, dmg, Projectile.knockBack, Projectile.owner);
+
+                if (index < Main.maxProjectiles) {
+                    Projectile spawned = Main.projectile[index];
+                }
             }
         }
 

@@ -49,27 +49,27 @@ Items: {
 	}
 
 	OathswornCowl: {
-		SetBonus: "Summon a larger knight behind you that does not consume any minion slots. (WIP)"
+		SetBonus: Summon a larger knight behind you that does not consume any minion slots. (WIP)
 		DisplayName: Oathsworn Cowl
-		Tooltip: "Increases minion slots by 1 and summon damage by 6%."
+		Tooltip: Increases minion slots by 1 and summon damage by 6%.
 	}
 
 	OathswornHelmet: {
-		SetBonus: "Decreases item use-speed by 10%."
+		SetBonus: Decreases item use-speed by 10%.
 		DisplayName: Oathsworn Helmet
-		Tooltip: "Increases melee damage by 6%."
+		Tooltip: Increases melee damage by 6%.
 	}
 
 	OathswornHood: {
-		SetBonus: "Increases maximum mana by 80."
+		SetBonus: Increases maximum mana by 80.
 		DisplayName: Oathsworn Hood
-		Tooltip: "Increases magic damage by 8%."
+		Tooltip: Increases magic damage by 8%.
 	}
 
 	OathswornMask: {
-		SetBonus: "Increase critical strike chance by 8% and critical strike damage by 10%."
+		SetBonus: Increase critical strike chance by 8% and critical strike damage by 10%.
 		DisplayName: Oathsworn Mask
-		Tooltip: "Increase ranged damage by 6%."
+		Tooltip: Increase ranged damage by 6%.
 	}
 
 	OathswornBreastplate: {
@@ -79,6 +79,11 @@ Items: {
 
 	OathswornGrieves: {
 		DisplayName: Oathsworn Grieves
+		Tooltip: ""
+	}
+
+	Rally: {
+		DisplayName: Rally
 		Tooltip: ""
 	}
 }
@@ -91,6 +96,7 @@ Projectiles: {
 	GravitronRayProjectile.DisplayName: Gravitron Ray Projectile
 	StarcallerStaffHoldoutProjectile.DisplayName: Starcaller Staff Holdout Projectile
 	GarmBladeProjectile.DisplayName: Garm Blade Projectile
+	RallyMinion.DisplayName: Rally Minion
 }
 
 NPCs: {
@@ -106,5 +112,12 @@ Prefixes: {
 	SharpPrefix: {
 		AdditionalTooltip: Mods.Brigade.Prefixes.SharpPrefix.AdditionalTooltip
 		DisplayName: Sharp Prefix
+	}
+}
+
+Buffs: {
+	RallySummonBuff: {
+		DisplayName: Rally Summon Buff
+		Description: Mods.Brigade.Buffs.RallySummonBuff.Description
 	}
 }
