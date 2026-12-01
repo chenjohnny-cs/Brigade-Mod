@@ -12,11 +12,13 @@ using Terraria.Graphics;
 using Terraria.Audio;
 using Brigade.Core.ModPlayers;
 using Terraria.Graphics.CameraModifiers;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria.GameContent;
 
 
 namespace Brigade.Content.NPCs.Geld {
     [AutoloadBossHead]
-    internal class Geld : ModNPC {
+    internal class GeldBossBody : ModNPC {
         // Boss will have more than two stages, so we will use integers to denote the stage.
 
         public static int secondStageHeadSlot = -1;
@@ -268,8 +270,19 @@ namespace Brigade.Content.NPCs.Geld {
             }
         }
 
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Rectangle hitbox = new Rectangle((int) (NPC.position.X - screenPos.X), (int) (NPC.position.Y- screenPos.Y), NPC.width, NPC.height);
+
+            Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, hitbox, Color.White);
+
+            return false;
+        }
+
         public override void AI() {
             
+
+
         }
 
         // Various helper functions if needed for AI()

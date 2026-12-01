@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -11,7 +12,7 @@ namespace Brigade.Content.Items.Weapons.Magic {
         public override void SetDefaults() {
             Item.Size = new Vector2(42, 40);
             Item.DamageType = DamageClass.Magic;
-            Item.damage = 5;
+            Item.damage = 1;
             Item.knockBack = 1f;
             Item.mana = 5;
 
@@ -30,7 +31,7 @@ namespace Brigade.Content.Items.Weapons.Magic {
             Item.noUseGraphic = true;
             Item.channel = true; // Hold weapon
         }
-
+            
         public override void AddRecipes() {
             CreateRecipe()
                 .AddIngredient(ItemID.Wood, 15)
@@ -109,7 +110,6 @@ namespace Brigade.Content.Items.Weapons.Magic {
                 const int ticks = 5;
                 if (AnimationTime > 0 && AnimationTime % ticks == 0) {
                     SpawnProjectile();
-                    Projectile.velocity = Projectile.velocity.RotatedByRandom(0.5f);
                 }
             } else {
                 UpdateHeldProjectile(false, false);
@@ -118,24 +118,31 @@ namespace Brigade.Content.Items.Weapons.Magic {
 
         public void SpawnProjectile() {
 
-            if (Owner.statMana < 5) {
+            if (!Owner.CheckMana(Owner.HeldItem, -1, true)) {
                 Dying = true;
                 Projectile.timeLeft = 10;
                 return;
-            } else {
-                Owner.statMana -= 5;
             }
 
-            Vector2 vel = new Vector2(0.1f, Projectile.velocity.Y);
+            Vector2 target = Main.MouseWorld;
+
+            // Freely adjust the X and Y pos for more variation and height of the spawn.
+            Vector2 spawnPos = target + new Vector2(Main.rand.NextFloat(-300f, 300f), -600f);
+
+            // The ending multiplier is how fast our bolt will travel to the target.
+            Vector2 vel = (target - spawnPos).SafeNormalize(Vector2.UnitY) * 20f;
 
             SoundEngine.PlaySound(SoundID.Item43 with { PitchVariance = 0.4f, Volume = 0.75f, Pitch = -0.3f }, Projectile.Center);
 
-            if (Timer >= 10) {
-                Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center + new Vector2(0, -500), vel,
-                 ProjectileID.AmberBolt, (int) (Projectile.damage * 1.25f), Projectile.knockBack, Projectile.owner);
-            } else {
-                Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center + new Vector2(0, -500), vel,
-                    ProjectileID.RubyBolt, Projectile.damage, Projectile.knockBack, Projectile.owner);
+            int projectileType = Timer >= 500 ? ProjectileID.AmberBolt : ProjectileID.RubyBolt;
+            int dmg = Math.Clamp( (int)(1f * (Timer / 50f)), 1, 10);
+
+            if (Main.myPlayer == Projectile.owner) {
+                int index = Projectile.NewProjectile(Projectile.GetSource_FromAI(), spawnPos, vel, projectileType, dmg, Projectile.knockBack, Projectile.owner);
+
+                if (index < Main.maxProjectiles) {
+                    Projectile spawned = Main.projectile[index];
+                }
             }
         }
 
