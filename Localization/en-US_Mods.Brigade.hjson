@@ -118,6 +118,6 @@ Prefixes: {
 Buffs: {
 	RallySummonBuff: {
 		DisplayName: Rally Summon Buff
-		Description: Mods.Brigade.Buffs.RallySummonBuff.Description
+		Description: "Fight alongside these noble little knights!"
 	}
 }
